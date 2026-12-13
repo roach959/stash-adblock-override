@@ -2,8 +2,9 @@
 """Merge fmz200/wool_scripts Stash overrides into one strict-YAML .stoverride.
 
 Fixes upstream duplicate top-level YAML keys (e.g. duplicate `category:`),
-merges blockAds + weibo + blockHTTPDNS, and validates the output with a
-duplicate-key-rejecting YAML loader so Stash never fails to parse it.
+merges blockAds (which now includes weibo upstream) + blockHTTPDNS, and
+validates the output with a duplicate-key-rejecting YAML loader so Stash
+never fails to parse it.
 """
 
 from datetime import datetime, timezone
@@ -16,10 +17,8 @@ SOURCES = [
         "blockAds",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/blockAds.stoverride",
     ),
-    (
-        "weibo",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/weibo.stoverride",
-    ),
+    # Note: upstream removed standalone Stash/override/weibo.stoverride (commit ba0c19e)
+    # and merged all Weibo rules into blockAds.stoverride.
     (
         "blockHTTPDNS",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Stash/override/blockHTTPDNS.stoverride",
@@ -70,6 +69,7 @@ def strip_duplicate_top_keys(text: str) -> str:
 
 
 def fetch_yaml(name: str, url: str) -> dict:
+    print(f"Fetching {name}: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": "stash-adblock-sync/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read().decode("utf-8")
@@ -116,7 +116,7 @@ def build() -> str:
 
     merged = {
         "name": "CN App 去广告全家桶 (blockAds + 微博 + HTTPDNS)",
-        "desc": "自动合并 fmz200/wool_scripts 的 blockAds、weibo、blockHTTPDNS 覆写并修复重复 YAML 键。",
+        "desc": "自动合并 fmz200/wool_scripts 的 blockAds（含微博）与 blockHTTPDNS 覆写并修复重复 YAML 键。",
         "category": "去广告",
         "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Weibo-00.png",
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
