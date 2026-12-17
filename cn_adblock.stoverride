@@ -2,7 +2,7 @@ name: CN App 去广告全家桶 (blockAds + 微博 + HTTPDNS)
 desc: 自动合并 fmz200/wool_scripts 的 blockAds（含微博）与 blockHTTPDNS 覆写并修复重复 YAML 键。
 category: 去广告
 icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Weibo-00.png
-date: 2026-12-13 16:37:10 UTC
+date: 2026-12-17 23:40:13 UTC
 rules:
 - DOMAIN-SUFFIX,v3.fstats.xyz,REJECT
 - DOMAIN-SUFFIX,wss.haoyundmn.com,REJECT
@@ -5611,11 +5611,6 @@ http:
     type: response
     require-body: true
     timeout: 60
-  - match: ^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\?
-    name: caiyun_11
-    type: request
-    timeout: 60
-    binary-mode: true
   - match: ^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$
     name: 菜鸟裹裹_26
     type: response
